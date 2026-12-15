@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <title>Telecom Billing Overview — Billing Dashboard</title>  <style>
+  <title>Telecom Billing — Telecom Billing Overview</title>
+  <style>
     :root {
       color-scheme: light;
       --ink: #172235;
@@ -240,14 +241,13 @@
   <div class="app">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <div class="brand-mark" aria-label="6D logo">
+        <div class="brand-mark" role="img" aria-label="Invoice document icon">
           <svg viewBox="0 0 32 32" role="img" aria-hidden="true">
-            <path d="M14.5 6.4H9.8a6.1 6.1 0 0 0-6.1 6.1v7a6.1 6.1 0 0 0 6.1 6.1h4.7V6.4Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M18 6.4h3.8a6.1 6.1 0 0 1 6.1 6.1v7a6.1 6.1 0 0 1-6.1 6.1H18V6.4Z" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
-            <path d="M14.5 16h3.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M9 4.5h9l5 5v17H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M18 4.5v5h5M12.5 14h7M12.5 18h7M12.5 22h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <div><div class="brand-name">6D Telecom</div><div class="brand-sub">Billing smarter with 6D portal</div></div>
+        <div><div class="brand-name">Telecom Billing</div><div class="brand-sub">Billing operations portal</div></div>
       </div>
       <div class="nav-label">Workspace</div>
       <nav class="nav" aria-label="Main navigation">
@@ -280,7 +280,7 @@
 
       <section class="content">
         <div class="page-heading">
-          <div><div class="eyebrow" id="todayLabel"></div><h1>Billing overview</h1><p>Here's what's happening with your telecom billing today.</p></div>
+          <div><div class="eyebrow" id="todayLabel"></div><h1>Telecom Billing</h1><p>Here's what's happening with your telecom billing today.</p></div>
           <div class="heading-actions">
             <select class="select-control" aria-label="Revenue chart period" id="periodSelect"><option value="yearly">Yearly</option><option value="quarterly">Quarterly</option><option value="monthly">Monthly</option></select>
             <button class="secondary-button" id="exportButton"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg>Export</button>
@@ -761,7 +761,7 @@
         const blob = await response.blob();
         const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = "6d-telecom-invoices.csv";
+        link.download = "telecom-billing-invoices.csv";
         document.body.append(link);
         link.click();
         link.remove();
@@ -791,7 +791,7 @@
     });
     $("#periodSelect").addEventListener("change", () => refreshDashboard().catch(() => {}));
     $("#notificationButton").addEventListener("click", () => showToast("You're all caught up."));
-    $("#supportButton").addEventListener("click", () => showToast("Support: support@6dtelecom.example"));
+    $("#supportButton").addEventListener("click", () => showToast("Contact your Telecom Billing administrator for support."));
     $("#menuButton").addEventListener("click", () => $("#sidebar").classList.toggle("open"));
     $("#pagination").addEventListener("click", event => {
       const button = event.target.closest("button[data-page]");

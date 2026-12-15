@@ -258,7 +258,7 @@ const server = http.createServer(async (request, response) => {
 });
 
 server.listen(port, host, () => {
- console.log(`Telecom Billing demo is running at http://localhost:${port}`);
+  console.log("Telecom Billing demo is running");
   console.log(`Database file: ${dataFile}`);
   if (host === "0.0.0.0") console.log("To allow access from your network, use this machine's LAN address and port.");
 });
