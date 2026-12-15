@@ -1,5 +1,4 @@
-# 6D Telecom billing demo
-
+# Telecom Billing Overview
 This is a self-contained billing UI connected to a local fake REST API. It uses Node.js built-ins only; no package installation or build step is needed.
 
 ## Run locally
